@@ -1,0 +1,29 @@
+<li [class.past]="isTripInPast()">
+  <div class="body">
+    <a class="name" [routerLink]="getTripLink()">{{ trip().name }}</a>
+    <p class="description">{{ trip().description }}</p>
+    @if (trip().place; as place) {
+      <p class="place">{{ formatPlace(place) }}</p>
+    }
+  </div>
+  <time>
+    @if (trip().startDate === trip().endDate) {
+      {{ trip().startDate | date }}
+    } @else {
+      {{ trip().startDate | date }} – {{ trip().endDate | date }}
+    }
+  </time>
+  @if (trip().place; as place) {
+    <app-trip-weather
+      class="compact"
+      [place]="place"
+      [startDate]="trip().startDate"
+      [endDate]="trip().endDate"
+      [compact]="true"
+    />
+  }
+  <div class="actions">
+    <button type="button" class="button quiet" (click)="showDate(trip())">Tell me the date</button>
+    <button type="button" class="button danger" (click)="removeTrip()">Delete</button>
+  </div>
+</li>

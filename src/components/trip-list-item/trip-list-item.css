@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+li.past {
+  background: #e7d5dc;
+  box-shadow: none;
+  opacity: 0.72;
+}
+
+li.past .name {
+  color: var(--muted);
+}
+
+.name {
+  color: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.name:hover {
+  color: var(--accent);
+}
+
+.description,
+.place {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+time {
+  color: var(--muted);
+  font-size: 16px;
+  text-align: right;
+}
+
+app-trip-weather {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  li {
+    grid-template-columns: 1fr;
+  }
+
+  time {
+    white-space: normal;
+  }
+}

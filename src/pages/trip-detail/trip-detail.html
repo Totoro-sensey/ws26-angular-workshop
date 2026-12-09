@@ -1,0 +1,31 @@
+<a class="text-link" routerLink="/">Back to trips</a>
+<h1>Trip Detail</h1>
+@if (trip(); as current) {
+  <dl class="details">
+    <div>
+      <dt>Name</dt>
+      <dd>{{ current.name }}</dd>
+    </div>
+    <div>
+      <dt>Description</dt>
+      <dd>{{ current.description }}</dd>
+    </div>
+    <div>
+      <dt>Start</dt>
+      <dd>{{ current.startDate | date }}</dd>
+    </div>
+    <div>
+      <dt>End</dt>
+      <dd>{{ current.endDate | date }}</dd>
+    </div>
+    <div>
+      <dt>Place</dt>
+      <dd>{{ current.place ? formatPlace(current.place) : 'Not set' }}</dd>
+    </div>
+  </dl>
+  @if (current.place) {
+    <app-trip-weather [place]="current.place" [startDate]="current.startDate" [endDate]="current.endDate" />
+  }
+} @else {
+  <p class="missing">Trip not found.</p>
+}

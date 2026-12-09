@@ -1,0 +1,11 @@
+<a class="text-link" routerLink="/">Back to trips</a>
+<h1>
+  @if (tripId === -1) {
+    Create
+  } @else {
+    Update
+  }
+  Trip Form
+</h1>
+
+<app-trip-form />

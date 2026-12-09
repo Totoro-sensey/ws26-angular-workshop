@@ -1,1 +1,182 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/silkscreen-400-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/silkscreen-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/silkscreen-700-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/silkscreen-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #e4d0d8;
+  --surface: linear-gradient(180deg, #fff7f9 0%, #f6e8ed 46%, #ead5de 100%);
+  --ink: #2a313a;
+  --muted: #7b8692;
+  --steel: #5c6773;
+  --line: rgba(156, 166, 178, 0.55);
+  --accent: #0d59ff;
+  --accent-ink: #f7f9ff;
+  --pink: #e56b9a;
+  --danger: #d45286;
+  --shadow: 0 16px 36px rgba(48, 58, 70, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glow: 0 10px 24px rgba(13, 89, 255, 0.28);
+  --radius: 18px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(820px 420px at 100% -12%, rgba(255, 255, 255, 0.55), transparent 58%),
+    radial-gradient(640px 380px at 0% 100%, rgba(176, 104, 132, 0.28), transparent 62%),
+    linear-gradient(165deg, #f6e4eb 0%, #e4cfd7 48%, #cfc3c9 100%);
+  font-family: "Silkscreen", ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  background: linear-gradient(180deg, #3d4652 0%, #8d97a3 48%, #4e5864 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-transform: lowercase;
+}
+
+a {
+  color: var(--steel);
+}
+
+.text-link {
+  display: inline-flex;
+  width: fit-content;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+.text-link:hover {
+  color: var(--accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #0a4ae0;
+  border-radius: 999px;
+  padding: 11px 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: lowercase;
+  box-shadow: var(--glow);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #0848d6;
+}
+
+.button.quiet {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e8ed 100%);
+  color: var(--ink);
+  border-color: rgba(140, 150, 162, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.button.danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: rgba(212, 82, 134, 0.55);
+  box-shadow: none;
+}
+
+.button.danger:hover {
+  background: rgba(229, 107, 154, 0.1);
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid rgba(150, 160, 172, 0.55);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(13, 89, 255, 0.28);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 89, 255, 0.1);
+}
+
+label {
+  color: var(--steel);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+
+::selection {
+  background: var(--pink);
+  color: #fff;
+}

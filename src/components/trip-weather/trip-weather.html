@@ -1,0 +1,39 @@
+<section class="weather">
+  <header>
+    <h2>Forecast</h2>
+    @if (!compact()) {
+      <p>For the trip dates. Updates every hour while the app is open.</p>
+    }
+  </header>
+
+  @if (!forecast()) {
+    <p class="status">Loading forecast…</p>
+  } @else {
+    @if (forecast()?.error) {
+      <p class="status error">{{ forecast()?.error }}</p>
+    }
+
+    @if (forecast()?.days?.length) {
+      <ul class="days">
+        @for (day of forecast()?.days ?? []; track day.date) {
+          <li>
+            <time>{{ day.date | date: 'EEE, MMM d' }}</time>
+            <strong>{{ day.label }}</strong>
+            <span class="temp">{{ day.tempMin | number: '1.0-0' }}° / {{ day.tempMax | number: '1.0-0' }}°</span>
+            <span class="rain">
+              @if (day.precipitationProbability !== null) {
+                Rain {{ day.precipitationProbability | number: '1.0-0' }}%
+              } @else if (day.precipitationMm !== null) {
+                Rain {{ day.precipitationMm | number: '1.0-1' }} mm
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (!compact() && forecast()?.fetchedAt && !forecast()?.error) {
+      <p class="status">Last update {{ forecast()?.fetchedAt | date: 'short' }}</p>
+    }
+  }
+</section>
