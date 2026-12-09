@@ -1,30 +1,26 @@
-import { Component, computed, inject, OnInit, Signal, signal, WritableSignal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Trip, TripService } from '../../services/trip-service';
-import { GpsLocation, WeatherServiceTs } from '../../services/weather-service.ts';
+import { DatePipe } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TripWeather } from '../../components/trip-weather/trip-weather';
+import { Trip, TripService, formatPlace } from '../../services/trip-service';
 
 @Component({
-    selector: 'page-trip-detail',
-    templateUrl: './trip-detail.html',
-    styleUrl: './trip-detail.css',
-    imports: [],
+  selector: 'page-trip-detail',
+  templateUrl: './trip-detail.html',
+  styleUrl: './trip-detail.css',
+  imports: [RouterLink, DatePipe, TripWeather],
 })
 export class TripDetailPage implements OnInit {
-    tripService = inject(TripService);
-    weatherService = inject(WeatherServiceTs);
-    private activatedRoute = inject(ActivatedRoute);
-    trip: WritableSignal<Trip | undefined> = signal(undefined);
-    gps: WritableSignal<GpsLocation | undefined> = signal(undefined);
-    tripId = -1;
+  private tripService = inject(TripService);
+  private activatedRoute = inject(ActivatedRoute);
+  trip = signal<Trip | undefined>(undefined);
 
-    ngOnInit() {
-        this.activatedRoute.params.subscribe((params) => {
-            this.tripId = Number(params['id'] ?? -1);
-            this.trip.set(this.tripService.getTrip(this.tripId));
-            this.weatherService.getGpsCoordinates(this.trip.name)
-                .subscribe((nextLocation) => {
-                    this.gps.set(nextLocation.results[0]);
-                })
-        })
-    }
+  ngOnInit() {
+    this.activatedRoute.params.subscribe((params) => {
+      const tripId = Number(params['id'] ?? -1);
+      this.trip.set(this.tripService.getTrip(tripId));
+    });
+  }
+
+  formatPlace = formatPlace;
 }

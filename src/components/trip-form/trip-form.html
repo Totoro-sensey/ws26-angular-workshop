@@ -1,19 +1,82 @@
 <form novalidate (submit)="onSubmit($event)">
-<label for="tripForm-name">Name</label>
-<input id="tripForm-name" type="text" [formField]="tripForm.name" />
-@if(tripForm.name().invalid()) {
-    @for (error of tripForm.name().errors(); track error.kind) {
-      <span>{{ error.message }}</span>
+  <div class="field">
+    <label for="tripForm-name">Name</label>
+    <input id="tripForm-name" type="text" [formField]="tripForm.name" />
+    @if (tripForm.name().invalid()) {
+      @for (error of tripForm.name().errors(); track error.kind) {
+        <span class="error">{{ error.message }}</span>
+      }
     }
-}
+  </div>
 
-<label for="tripForm-description">Description</label>
-<input id="tripForm-description" type="text" [formField]="tripForm.description" />
+  <div class="field">
+    <label for="tripForm-description">Description</label>
+    <input id="tripForm-description" type="text" [formField]="tripForm.description" />
+  </div>
 
-<label for="tripForm-date">Date</label>
-<input id="tripForm-date" type="text" [formField]="tripForm.date" />
-<button type="submit">Submit</button>
+  <div class="dates">
+    <div class="field">
+      <label for="tripForm-start">Start</label>
+      <input id="tripForm-start" type="date" [formField]="tripForm.startDate" />
+      @if (tripForm.startDate().invalid()) {
+        @for (error of tripForm.startDate().errors(); track error.kind) {
+          <span class="error">{{ error.message }}</span>
+        }
+      }
+    </div>
+    <div class="field">
+      <label for="tripForm-end">End</label>
+      <input id="tripForm-end" type="date" [formField]="tripForm.endDate" />
+      @if (tripForm.endDate().invalid()) {
+        @for (error of tripForm.endDate().errors(); track error.kind) {
+          <span class="error">{{ error.message }}</span>
+        }
+      }
+    </div>
+  </div>
+  @if (dateError()) {
+    <span class="error">{{ dateError() }}</span>
+  }
+
+  <div class="field">
+    <label for="tripForm-country">Country</label>
+    <select id="tripForm-country" [value]="countryCode()" (change)="onCountry($event)">
+      <option value="">Select a country</option>
+      @for (country of countries; track country.code) {
+        <option [value]="country.code">{{ country.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="tripForm-city">City</label>
+    <input
+      id="tripForm-city-search"
+      type="text"
+      [value]="cityQuery()"
+      [disabled]="!countryCode()"
+      placeholder="Search a city, or leave the country"
+      (input)="onCityQuery($event)"
+      (keydown)="onCityKeydown($event)"
+    />
+    <select id="tripForm-city" [disabled]="!countryCode()" [value]="chosenCity()?.id ?? ''" (change)="onCity($event)">
+      <option value="">{{ countryCode() ? 'Country only' : 'Select a country first' }}</option>
+      @for (city of cityChoices(); track city.id) {
+        <option [value]="city.id">{{ city.name }}{{ city.admin1 ? ', ' + city.admin1 : '' }}</option>
+      }
+    </select>
+    @if (placeError()) {
+      <span class="error">{{ placeError() }}</span>
+    } @else if (lookingUp()) {
+      <span class="hint">Looking up the country…</span>
+    } @else if (placeLabel()) {
+      <span class="hint">Place: {{ placeLabel() }}</span>
+    }
+  </div>
+
+  <button class="button" type="submit">Submit</button>
 </form>
 
-
-<p>Your trip begins in {{ tripStart() }}!</p>
+@if (tripRange()) {
+  <p class="hint">Your trip is {{ tripRange() }}.</p>
+}

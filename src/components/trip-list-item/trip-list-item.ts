@@ -1,25 +1,41 @@
-import { Component, computed, input, output, signal, Signal } from '@angular/core';
+import { Component, computed, inject, input, output, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { Trip } from '../../services/trip-service';
+import { TripWeather } from '../trip-weather/trip-weather';
+import { Trip, TripService, formatPlace } from '../../services/trip-service';
 
 @Component({
-    selector: 'app-trip-list-item',
-    templateUrl: './trip-list-item.html',
-    styleUrl: './trip-list-item.css',
-    imports: [RouterLink, DatePipe],
+  selector: 'app-trip-list-item',
+  templateUrl: './trip-list-item.html',
+  styleUrl: './trip-list-item.css',
+  imports: [RouterLink, DatePipe, TripWeather],
 })
 export class TripListItem {
-    trip = input.required<Trip>();
-    onShowDate = output();
-    isTripInPast: Signal<boolean> = computed(() => this.trip().date < new Date().toISOString())
+  private tripService = inject(TripService);
 
-    getTripLink(): string {
-        return `/trip-detail/${this.trip().id}`;
-    }
+  trip = input.required<Trip>();
+  onShowDate = output<void>();
+  isTripInPast: Signal<boolean> = computed(() => this.trip().endDate < todayIso());
 
-    showDate(trip: Trip): void {
-        alert(trip.date);
-        this.onShowDate.emit();
-    }
+  getTripLink(): string {
+    return `/trip-detail/${this.trip().id}`;
+  }
+
+  showDate(trip: Trip): void {
+    alert(trip.startDate === trip.endDate ? trip.startDate : `${trip.startDate} – ${trip.endDate}`);
+    this.onShowDate.emit();
+  }
+
+  removeTrip(): void {
+    this.tripService.removeTrip(this.trip().id);
+  }
+
+  formatPlace = formatPlace;
+}
+
+function todayIso(): string {
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${today.getFullYear()}-${month}-${day}`;
 }
